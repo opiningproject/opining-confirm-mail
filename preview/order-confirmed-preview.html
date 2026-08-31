@@ -57,7 +57,7 @@
       </p>
 
       <p id="lead" class="h-lead" style="margin:0; font-size:15px; line-height:23px; color:#1a1a1a;">
-        Je bestelling wordt klaargemaakt en bezorgd op het adres hieronder.
+        Je bestelling wordt klaargemaakt en bezorgd op het adres hieronder. Je bestelling is geplaatst op dinsdag 11 november om 00:43.
        
       </p>
 
@@ -79,7 +79,7 @@
       <p id="addrValue" style="margin:0; font-size:16px; line-height:22px; color:#1a1a1a;">
         Buitenstraat 17, Tilburg, 5041 CT
       </p>
-      <p id="timeLine" style="margin:4px 0 0 0; font-size:16px; line-height:22px; color:#1a1a1a;">zo snel mogelijk, 17:45</p>
+      <p id="timeLine" style="margin:4px 0 0 0; font-size:16px; line-height:22px; color:#1a1a1a;">zo snel mogelijk, rond 17:45</p>
 
 
       <!-- items -->
@@ -211,7 +211,7 @@
 
     $('#title').textContent = `Goed nieuws! ${name} heeft je bestelling ontvangen.`;
     $('#lead').innerHTML = (isDelivery
-      ? 'Je bestelling wordt klaargemaakt en bezorgd op het adres hieronder.'
+      ? 'Je bestelling wordt klaargemaakt en bezorgd op het adres hieronder. Je bestelling is geplaatst op dinsdag 11 november om 00:43.'
       : `Je bestelling wordt klaargemaakt. Je kunt hem afhalen bij ${name}.`) + phoneLine;
 
     $('#addrLabel').textContent = isDelivery ? 'Bezorgen bij' : 'Hier afhalen';

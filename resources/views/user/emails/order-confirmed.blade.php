@@ -95,6 +95,12 @@
 
     $paymentLine = $paymentMethod ? $paymentMethod . ', ' . $paymentState : $paymentState;
 
+    /* ------------------------------------------------------------------
+     | When the order was placed - shown in the opening paragraph
+     | ------------------------------------------------------------------ */
+    $placedAt = \Carbon\Carbon::parse($order->created_at)
+        ->locale(app()->getLocale() === 'dut' ? 'nl' : 'en');
+
     $subTotal = getOrderGrossAmount($order);
 
     /* ------------------------------------------------------------------
@@ -175,6 +181,10 @@
                             {{ $isDelivery
                                 ? trans('email.order_confirmed.lead_delivery')
                                 : trans('email.order_confirmed.lead_pickup', ['rest_name' => $restaurantName]) }}
+                            {{ trans('email.order_confirmed.placed_at', [
+                                'date' => $placedAt->translatedFormat('l j F'),
+                                'time' => $placedAt->format('H:i'),
+                            ]) }}
                         </p>
 
                         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:20px auto 0 auto;">
