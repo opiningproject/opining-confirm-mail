@@ -8,8 +8,8 @@
 return [
 
     'order_confirmed' => [
-        'subject_delivery'    => 'Order confirmed - we are delivering :order_no',
-        'subject_pickup'      => 'Order confirmed - ready for pick-up :order_no',
+        'subject_delivery'    => 'Order confirmed - delivery :order_no',
+        'subject_pickup'      => 'Order confirmed - pick-up :order_no',
         'title'               => 'Good news! :rest_name has received your order.',
         'lead_delivery'       => 'Your order is being prepared and will be delivered to the address below.',
         'lead_pickup'         => 'Your order is being prepared. You can pick it up at :rest_name.',

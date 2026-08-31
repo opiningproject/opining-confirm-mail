@@ -51,9 +51,9 @@ try {
         $html = Get-Content -Raw -Encoding UTF8 $file
 
         $subject = if ($v -eq 'bezorgen') {
-            'Bestelling bevestigd - we bezorgen 250227A07'
+            'Bestelling bevestigd - bezorgen 250227A07'
         } else {
-            'Bestelling bevestigd - klaar om af te halen 250227A07'
+            'Bestelling bevestigd - afhalen 250227A07'
         }
 
         $msg = New-Object System.Net.Mail.MailMessage

@@ -8,8 +8,8 @@
 return [
 
     'order_confirmed' => [
-		'subject_delivery'    => 'Bestelling bevestigd - we bezorgen :order_no',
-		'subject_pickup'      => 'Bestelling bevestigd - klaar om af te halen :order_no',
+		'subject_delivery'    => 'Bestelling bevestigd - bezorgen :order_no',
+		'subject_pickup'      => 'Bestelling bevestigd - afhalen :order_no',
 		'title'               => 'Goed nieuws! :rest_name heeft je bestelling ontvangen.',
 		'lead_delivery'       => 'Je bestelling wordt klaargemaakt en bezorgd op het adres hieronder.',
 		'lead_pickup'         => 'Je bestelling wordt klaargemaakt. Je kunt hem afhalen bij :rest_name.',
