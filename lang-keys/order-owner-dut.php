@@ -24,7 +24,7 @@ return [
         'payment'       => 'Betaling',
         'deliver_to'    => 'Bezorgen bij',
         'customer'      => 'Klant',
-        'open_orders'   => 'Open alle bestellingen',
+        'open_orders'   => 'Open bestellingen',
         'action_hint'   => 'Verwerk de bestelling in het bestellingenoverzicht.',
     ],
 

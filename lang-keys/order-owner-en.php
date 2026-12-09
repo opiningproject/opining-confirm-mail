@@ -24,7 +24,7 @@ return [
         'payment'       => 'Payment',
         'deliver_to'    => 'Delivery to',
         'customer'      => 'Customer',
-        'open_orders'   => 'Open all orders',
+        'open_orders'   => 'Open orders',
         'action_hint'   => 'Handle the order in the orders screen.',
     ],
 
