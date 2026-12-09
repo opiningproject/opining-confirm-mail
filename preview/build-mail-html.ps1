@@ -70,4 +70,4 @@ Write-Mail $orderOwner 'mail-bestelling-restaurant.html'
 "afhalen    : Hier afhalen = $($pickup.Contains('>Hier afhalen</p>'))  Bezorging-regel weg = $(-not $pickup.Contains('rowDelivery'))  totaal 15.63 = $($pickup.Contains('15.63'))"
 "reservering: balk weg = $(-not $reservation.Contains('class=""bar""'))  logo=cid = $($reservation.Contains('src=""cid:logo""'))  status = $($reservation.Contains('nog niet bevestigd'))  datum = $($reservation.Contains('vrijdag 20 november'))"
 "restaurant : balk weg = $(-not $owner.Contains('class=""bar""'))  geen logo = $(-not $owner.Contains('cid:logo'))  belknop = $($owner.Contains('Bel 06'))  geen dashboard = $(-not $owner.Contains('dashboard'))"
-"bestelling : balk weg = $(-not $orderOwner.Contains('class=""bar""'))  geen logo = $(-not $orderOwner.Contains('cid:logo'))  betaling = $($orderOwner.Contains('nog te betalen'))  knop = $($orderOwner.Contains('Open bestelling'))"
+"bestelling : balk weg = $(-not $orderOwner.Contains('class=""bar""'))  geen logo = $(-not $orderOwner.Contains('cid:logo'))  betaling = $($orderOwner.Contains('nog te betalen'))  knop = $($orderOwner.Contains('Open alle bestellingen'))"

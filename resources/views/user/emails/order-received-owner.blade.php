@@ -8,14 +8,17 @@
  |
  | Required data: ['order' => $order], same model as the guest mails.
  |
- | Optional: $actionUrl - a link to the order in the admin. The product does
- | have an orders screen (route 'order-detail'), but a mail may be queued and
- | rendered outside a tenant request, where route() can resolve to the wrong
- | host. So pass the URL in from the caller rather than building it here:
+ | Optional: $actionUrl - a link to the orders overview in the admin, not to
+ | this single order: staff work the list, and a queued mail cannot be sure the
+ | order is still the one that needs attention by the time it is opened.
+ |
+ | Pass the URL in from the caller rather than building it here. A mail may be
+ | queued and rendered outside a tenant request, where route() can resolve to
+ | the wrong host:
  |
  |   Mail::send('user.emails.order-received-owner', [
  |       'order'     => $order,
- |       'actionUrl' => route('order-detail', $order->id),
+ |       'actionUrl' => route('orders'),
  |   ], ...)
  --}}
 @php
@@ -359,7 +362,7 @@
                                     <td align="center" style="background:{{ $ink }}; border-radius:8px;">
                                         <a href="{{ $actionUrl }}"
                                            style="display:inline-block; padding:14px 26px; {{ $font }} font-size:16px; line-height:20px; font-weight:600; color:#ffffff; text-decoration:none;">
-                                            {{ trans('email.order_owner.open_order') }}
+                                            {{ trans('email.order_owner.open_orders') }}
                                         </a>
                                     </td>
                                 </tr>
