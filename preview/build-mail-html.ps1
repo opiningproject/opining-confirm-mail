@@ -61,8 +61,13 @@ Write-Mail $reservation 'mail-reservering.html'
 $owner = Remove-PreviewChrome (Get-Content -Raw -Encoding UTF8 (Join-Path $dir 'reservation-owner-preview.html'))
 Write-Mail $owner 'mail-reservering-restaurant.html'
 
+# ================ nieuwe bestelling: de kopie voor het restaurant ============
+$orderOwner = Remove-PreviewChrome (Get-Content -Raw -Encoding UTF8 (Join-Path $dir 'order-owner-preview.html'))
+Write-Mail $orderOwner 'mail-bestelling-restaurant.html'
+
 # --- sanity checks ---
 "bezorgen   : balk weg = $(-not $delivery.Contains('class=""bar""'))  logo=cid = $($delivery.Contains('src=""cid:logo""'))  Bezorging-regel = $($delivery.Contains('rowDelivery'))  bestelnr = $($delivery.Contains('250227A07'))"
 "afhalen    : Hier afhalen = $($pickup.Contains('>Hier afhalen</p>'))  Bezorging-regel weg = $(-not $pickup.Contains('rowDelivery'))  totaal 15.63 = $($pickup.Contains('15.63'))"
 "reservering: balk weg = $(-not $reservation.Contains('class=""bar""'))  logo=cid = $($reservation.Contains('src=""cid:logo""'))  status = $($reservation.Contains('nog niet bevestigd'))  datum = $($reservation.Contains('vrijdag 20 november'))"
 "restaurant : balk weg = $(-not $owner.Contains('class=""bar""'))  geen logo = $(-not $owner.Contains('cid:logo'))  belknop = $($owner.Contains('Bel 06'))  geen dashboard = $(-not $owner.Contains('dashboard'))"
+"bestelling : balk weg = $(-not $orderOwner.Contains('class=""bar""'))  geen logo = $(-not $orderOwner.Contains('cid:logo'))  betaling = $($orderOwner.Contains('nog te betalen'))  knop = $($orderOwner.Contains('Open bestelling'))"

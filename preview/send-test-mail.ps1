@@ -9,7 +9,7 @@
 
 param(
     [Parameter(Mandatory = $true)][string]$To,
-    [ValidateSet('bezorgen', 'afhalen', 'reservering', 'reservering-restaurant', 'alle', 'beide')][string]$Variant = 'alle',
+    [ValidateSet('bezorgen', 'afhalen', 'reservering', 'reservering-restaurant', 'bestelling-restaurant', 'alle', 'beide')][string]$Variant = 'alle',
     [switch]$SkipBuild,
     [string]$SmtpServer = 'smtp.gmail.com',
     [int]$Port = 587
@@ -27,7 +27,7 @@ if (-not $SkipBuild) {
 }
 
 $varianten = switch ($Variant) {
-    'alle'  { @('bezorgen', 'afhalen', 'reservering', 'reservering-restaurant') }
+    'alle'  { @('bezorgen', 'afhalen', 'reservering', 'reservering-restaurant', 'bestelling-restaurant') }
     'beide' { @('bezorgen', 'afhalen') }   # de twee bestelvarianten
     default { @($Variant) }
 }
@@ -65,6 +65,7 @@ try {
             'afhalen'     { 'Bestelling bevestigd - afhalen 250227A07' }
             'reservering'            { 'Reserveringsaanvraag ontvangen - Biryani House' }
             'reservering-restaurant' { 'Nieuwe aanvraag: vrijdag 20 november 18:30, 8 personen' }
+            'bestelling-restaurant'  { 'Nieuwe bestelling 250227A07 - Bezorgen 17:45, EUR 17.62' }
         }
 
         $msg = New-Object System.Net.Mail.MailMessage
